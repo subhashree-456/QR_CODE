@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Employee QR Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page page--centered">
+        <section class="card">
+            <div class="intro">
+                <p class="eyebrow">Create Account</p>
+                <h1>Join as Employee</h1>
+                <p class="subtext">Fill in your details to register and access the admin panel.</p>
+            </div>
+            <form method="post" class="employee-form">
+                <label>
+                    <span>Employee Name</span>
+                    <input type="text" name="employee_name" required>
+                </label>
+                <label>
+                    <span>Employee ID</span>
+                    <input type="text" name="employee_id" required>
+                </label>
+                <label>
+                    <span>Email</span>
+                    <input type="email" name="email" required>
+                </label>
+                <label>
+                    <span>Phone Number</span>
+                    <input type="tel" name="phone_number" required>
+                </label>
+                <label>
+                    <span>Designation</span>
+                    <input type="text" name="designation" required>
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input type="password" name="password" required>
+                </label>
+                <label>
+                    <span>Role</span>
+                    <input type="text" name="role" required>
+                </label>
+                <button type="submit">Register</button>
+            </form>
+            <p class="auth-link">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

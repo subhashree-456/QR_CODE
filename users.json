@@ -1,0 +1,20 @@
+{
+  "subha4acharya@gmail.com": {
+    "employee_name": "Subhashree Acharya",
+    "employee_id": "797062",
+    "email": "subha4acharya@gmail.com",
+    "phone_number": "7789910105",
+    "designation": "Software Developer",
+    "role": "Python Developer",
+    "password_hash": "scrypt:32768:8:1$CUM6f6fslcJhC3g4$ad3bfb24cd79bcdd35039d6a8017e1d0c4e49dafb13051b108f580247da82702bd426e5c0af587d4969165ab40a98413557e60aed303f9e53dd460243d129369"
+  },
+  "hmbhjhg@gmail.com": {
+    "employee_name": "Subhashree Acharya",
+    "employee_id": "68965",
+    "email": "hmbhjhg@gmail.com",
+    "phone_number": "7892738909",
+    "designation": "nshiojdk,s",
+    "role": "hiokjlmdn,",
+    "password_hash": "scrypt:32768:8:1$N4VBFn4SMVmsNkZZ$19edf3e632125adc52aeec715f1465d6ad2fda39200c8eed66c2adaa6dfc49776bef325287d698101fda1593e3ef8b13b72bc204b1c59369d7fda3012b7da6f6"
+  }
+}

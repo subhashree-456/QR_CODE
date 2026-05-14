@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="scan-page">
+        <section class="card scan-card">
+            {% if not_found %}
+                <p class="eyebrow">Employee QR</p>
+                <h1>QR is not Found.</h1>
+                <p class="subtext">This QR has been locked or reset.</p>
+            {% else %}
+                <p class="eyebrow">Employee QR</p>
+                <h1>{{ selected_view }}</h1>
+                <div class="detail-list">
+                    {% for label, value in details.items() %}
+                        <div class="detail-row">
+                            <span class="detail-label">{{ label.replace('_', ' ').title() }}</span>
+                            <strong class="detail-value">{{ value }}</strong>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

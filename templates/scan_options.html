@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Detail View</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="scan-page">
+        <section class="card scan-card">
+            <p class="eyebrow">Employee QR</p>
+            <h1>Choose what to view</h1>
+            <p class="subtext">Select one of the options below after scanning the QR code.</p>
+            <div class="scan-actions">
+                <a class="scan-link-button" href="{{ url_for('scan_employee', record_id=record_id, view='all') }}">1. Show all details</a>
+                <a class="scan-link-button secondary-link-button" href="{{ url_for('scan_employee', record_id=record_id, view='basic') }}">2. Show only name and designation</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

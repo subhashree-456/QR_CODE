@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Employee QR Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <section class="card">
+            <div class="intro">
+                <p class="eyebrow">Admin Panel</p>
+                <h1>Create an employee QR code</h1>
+                <p class="subtext">Enter the employee details and generate a scannable QR code instantly.</p>
+                <a href="{{ url_for('logout') }}" class="secondary-button" style="float: right;">Logout</a>
+            </div>
+
+            <form method="post" class="employee-form">
+                <input type="hidden" name="action" value="generate">
+                <input type="hidden" name="current_qr_file" value="{{ current_qr_file }}">
+
+                <label>
+                    <span>Employee Name</span>
+                    <input type="text" name="employee_name" value="{{ form_values.employee_name }}" placeholder="Enter employee name" {% if not editing_enabled %}readonly{% endif %} required>
+                </label>
+
+                <label>
+                    <span>Email</span>
+                    <input type="email" name="email" value="{{ form_values.email }}" placeholder="Enter email address" {% if not editing_enabled %}readonly{% endif %} required>
+                </label>
+
+                <label>
+                    <span>Employee ID</span>
+                    <input type="text" name="employee_id" value="{{ form_values.employee_id }}" placeholder="Enter employee ID" {% if not editing_enabled %}readonly{% endif %} required>
+                </label>
+
+                <label>
+                    <span>Role</span>
+                    <input type="text" name="role" value="{{ form_values.role }}" placeholder="Enter role" {% if not editing_enabled %}readonly{% endif %} required>
+                </label>
+
+                <label>
+                    <span>Phone Number</span>
+                    <input type="tel" name="phone_number" value="{{ form_values.phone_number }}" placeholder="Enter phone number" {% if not editing_enabled %}readonly{% endif %} required>
+                </label>
+
+                <label>
+                    <span>Designation</span>
+                    <input type="text" name="designation" value="{{ form_values.designation }}" placeholder="Enter designation" {% if not editing_enabled %}readonly{% endif %} required>
+                </label>
+
+                <button type="submit" id="generate-button">
+                    {% if qr_code_url %}Regenerate QR Code{% else %}Generate QR Code{% endif %}
+                </button>
+            </form>
+        </section>
+
+        <section class="card result-card">
+            <h2>Generated Result</h2>
+
+            {% if qr_code_url %}
+                <img src="{{ qr_code_url }}" alt="Generated QR code" class="qr-image">
+                {% if qr_locked %}
+                    <p class="not-found">This QR is locked. Scanning it will return: QR is not Found.</p>
+                    <form method="post" class="reset-form">
+                        <input type="hidden" name="current_qr_file" value="{{ current_qr_file }}">
+                        <input type="hidden" name="action" value="reset">
+                        <button type="submit" class="secondary-button">Reset</button>
+                    </form>
+                {% else %}
+                    <div class="action-row">
+                        <button type="button" class="secondary-button" id="edit-button">Edit</button>
+                        <form method="post">
+                            {% for field_name, field_value in form_values.items() %}
+                                <input type="hidden" name="{{ field_name }}" value="{{ field_value }}">
+                            {% endfor %}
+                            <input type="hidden" name="current_qr_file" value="{{ current_qr_file }}">
+                            <input type="hidden" name="action" value="lock">
+                            <button type="submit" class="secondary-button danger-button">Lock</button>
+                        </form>
+                    </div>
+                {% endif %}
+            {% else %}
+                <p class="placeholder">Your QR code will appear here after you submit the form.</p>
+            {% endif %}
+        </section>
+    </main>
+
+    <script>
+        const editButton = document.getElementById("edit-button");
+
+        if (editButton) {
+            editButton.addEventListener("click", () => {
+                const fields = document.querySelectorAll(".employee-form input[type='text'], .employee-form input[type='email'], .employee-form input[type='tel']");
+                const generateButton = document.getElementById("generate-button");
+
+                fields.forEach((field) => {
+                    field.readOnly = false;
+                });
+
+                if (fields.length > 0) {
+                    fields[0].focus();
+                }
+
+                if (generateButton) {
+                    generateButton.textContent = "Regenerate QR Code";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
